@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The House I Carry</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main id="experience">
+
+        <header>
+            <h1>The House I Carry</h1>
+            <p class="arabic" lang="ar" dir="rtl">
+                البيت الذي أحمله معي
+            </p>
+        </header>
+
+        <!-- Interactive room-->
+        <div id="room">
+
+            <!--Physical structure of the house-->
+            <div id="walls">
+                <div class="back-wall"></div>
+                <div class="floor"></div>
+
+            <div id="door">
+                <div class="door-panel"></div>
+                <div class="door-handle"></div>
+            </div>
+
+            <div id="window">
+                <div class="window-vertical"></div>
+                <div class="window-horizontal"></div>
+            </div>
+        </div>
+
+        <!--Opening message-->
+        <div id="message">
+            <p id="stage-label">01 - AN EMPTY SPACE</p>
+            <h2 id="stage-title">What makes a place home?</h2>
+            <p id="stage-description">
+                Not every space feels like home.
+            </p>
+        </div>
+
+        <!--Hidden key-->
+        <button id="key" aria-label="Discover the house key">
+            <span class="key-ring"></span>
+            <span class="key-shaft"></span>
+            <span class="key-tooth"></span>
+        </button>
+
+        <!-- Stage 3 - Interactive Embroidery 
+        Canvas provides the drawing area where JavaScript generates individual cross stitches.
+        Progress paragraph displays percentage of completed stitches & updates as user interacts.
+        -->
+        <div id="embroidery">
+
+            <canvas id="tatreez" width="240" height="240">
+            </canvas>
+
+            <p id="stitch-progress">0% stitched</p>
+
+        </div>
+
+        <!-- Stage 4 Language & Memory-->
+         <div id="voices">
+            <div id="sound-rings">
+                <div class="sound-ring ring-one"></div>
+                <div class="sound-ring ring-two"></div>
+                <div class="sound-ring ring-three"></div>
+
+                <button id="listen-button" aria-label="Listen to familiar voices">
+                    ▶
+                </button>
+            </div>
+
+            <p id="arabic-word" lang="ar" dir="rtl"></p>
+            <p id="translation"></p>
+            <p id="audio-status">Touch to listen</p>
+
+            <button id="continue-silent" hidden>
+                Continue without audio
+            </button>
+
+            <audio id="voice-audio"
+            src="audio/arabic-voices.mp3"></audio>
+         </div>
+<!-- Stage 5 - Cultural objects -->
+
+<div id="cultural-objects">
+
+<!-- Olive branch -->
+
+<button id="olive-object" class="memory-object"
+    aria-label="Tap to grow the olive branch">
+
+    <span class="olive-stem"></span>
+
+    <span class="leaf leaf-one"></span>
+    <span class="leaf leaf-two"></span>
+    <span class="leaf leaf-three"></span>
+    <span class="leaf leaf-four"></span>
+    <span class="leaf leaf-five"></span>
+    <span class="leaf leaf-six"></span>
+
+    <span class="object-label">Roots</span>
+
+</button>
+
+    <!-- Coffee cup -->
+
+    <button id="coffee-object" class="memory-object"
+        aria-label="Discover the coffee cup">
+
+        <span class="steam steam-one"></span>
+        <span class="steam steam-two"></span>
+        <span class="steam steam-three"></span>
+
+        <span class="coffee-cup"></span>
+        <span class="cup-handle"></span>
+        <span class="saucer"></span>
+
+        <span class="object-label">Hospitality</span>
+
+    </button>
+
+    <!-- Family photograph -->
+
+    <button id="photo-object" class="memory-object"
+        aria-label="Reveal the family photograph">
+
+        <span class="photo-frame">
+            <img src="images/family-photo.png"
+                alt="A family memory">
+        </span>
+
+        <span class="object-label">Memories</span>
+
+    </button>
+
+</div>
+
+<p id="collection-progress">0 of 3 memories collected</p>
+
+<!-- Stage 6 - Final interaction -->
+
+<div id="final-interaction">
+
+    <button id="release-button">
+        Hold to release
+    </button>
+
+    <div id="release-track">
+        <div id="release-progress"></div>
+    </div>
+
+</div>
+
+<button id="restart-button">
+    Restart ↻
+</button>
+
+    </div>
+
+    <!--Instructions-->
+    <p id="instruction">
+        Move slowly, look closely.
+    </p>
+
+    <!--Stage indicator-->
+    <div id="progress">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+    </div>
+
+    <footer>
+        An interactive reflection on Palestinian identity and belonging.
+    </footer>
+
+    </main>
+</body>
+
+</html>

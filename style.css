@@ -1,0 +1,1146 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #dedbd4;
+    color: #302b25;
+    font-family: Georgia, serif;
+    transition: background-color 2s; 
+}
+
+#experience {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+/* Project title */
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: normal;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.arabic {
+    font-size: 23px;
+    margin: 10px 0;
+    color: #79563c;
+}
+
+/* Room */
+#room {
+    position: relative;
+    width: 900px;
+    max-width: 100%;
+    height: 500px;
+    overflow: hidden;
+    background-color: #c8c3bb;
+    border: 1px solid #aaa398;
+    box-shadow: 0 15px 40px #302b2520;
+}
+
+#walls {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: opacity 3s;
+}
+
+.back-wall {
+    position: absolute;
+    width: 100%;
+    height: 80%;
+    background-color: #d8d3ca;
+    transition: background-color 2s;
+}
+
+.floor {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 20%;
+    background-color: #aaa296;
+    border-top: 2px solid #999184;
+}
+
+/* Wooden door */
+#door {
+    position: absolute;
+    bottom: 20%;
+    left: 8%;
+    width: 15%;
+    height: 62%;
+    background-color: #887e70;
+    border: 8px solid #b7ada0;
+    transition: background-color 2s;
+}
+
+.door-panel {
+    position: absolute;
+    inset: 12px;
+    border: 2px solid #756c60;
+}
+
+.door-handle {
+    position: absolute;
+    right: 12%;
+    top: 55%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #c6b698;
+}
+
+/* Arched window */
+#window {
+    position: absolute;
+    top: 15%;
+    right: 8%;
+    width: 17%;
+    height: 45%;
+    border-radius: 100px 100px 0 0;
+    background-color: #a9afaa;
+    border: 8px solid #b7ada0;
+    overflow: hidden;
+}
+
+.window-vertical {
+    position: absolute;
+    left: 48%;
+    width: 5%;
+    height: 100%;
+    background-color: #b7ada0;
+}
+
+.window-horizontal {
+    position: absolute;
+    top: 55%;
+    width: 100%;
+    height: 4%;
+    background-color: #b7ada0;
+}
+
+/* Story messages */
+#message {
+    position: absolute;
+    top: 25%;
+    left: 27%;
+    width: 46%;
+    text-align: center;
+}
+
+#stage-label {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #79563c;
+}
+
+#stage-title {
+    font-weight: normal;
+    font-size: 35px;
+    line-height: 1.3;
+}
+
+#stage-description {
+    font-size: 16px;
+    color: #696057;
+    line-height: 1.6;
+}
+
+/* Hidden key */
+#key {
+    position: absolute;
+    left: 54%;
+    top: 76%;
+    width: 65px;
+    height: 30px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0.08;
+    transform: rotate(-15deg);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+#key:focus-visible {
+    opacity: 1;
+    outline: 2px solid #79563c;
+}
+
+.key-ring {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 24px;
+    height: 24px;
+    border: 5px solid #a58243;
+    border-radius: 50%;
+}
+
+.key-shaft {
+    position: absolute;
+    left: 22px;
+    top: 13px;
+    width: 39px;
+    height: 5px;
+    background-color: #a58243;
+}
+
+.key-tooth {
+    position: absolute;
+    right: 4px;
+    top: 15px;
+    width: 12px;
+    height: 10px;
+    border-left: 4px solid #a58243;
+    border-right: 4px solid #a58243;
+}
+
+/* Instructions */
+#instruction {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #79563c;
+    margin: 25px 0;
+}
+
+/* Stage indicators */
+#progress {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #bcb4a8;
+}
+
+.dot.active {
+    background-color: #8c293d;
+}
+
+/* Footer */
+footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 12px;
+    color: #756c60;
+}
+
+/* Responsive layout */
+
+@media screen and (max-width: 600px) {
+
+    #experience {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .arabic {
+        font-size: 20px;
+    }
+
+    #room {
+        height: 400px;
+    }
+
+    #stage-title {
+        font-size: 23px;
+    }
+
+    #stage-description {
+        font-size: 13px;
+    }
+
+    #stage-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    #door {
+        width: 18%;
+        left: 4%;
+        border-width: 4px;
+    }
+
+    #window {
+        width: 20%;
+        right: 4%;
+        border-width: 4px;
+    }
+}
+
+/* Stage 2 - Key interaction */
+
+#key {
+    touch-action: none;
+    user-select: none;
+}
+
+#key.dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+/* Door opening animation */
+
+#door {
+    transform-origin: left center;
+    transition: transform 1.5s, background-color 2s;
+}
+
+#door.open {
+    transform: perspective(600px) rotateY(-65deg);
+}
+
+/* Warm room after unlocking the door */
+
+#room.warm .back-wall {
+    background-color: #e9d9bf;
+}
+
+#room.warm .floor {
+    background-color: #b59a78;
+}
+
+#room.warm #window {
+    background-color: #f5dda0;
+}
+
+.floor,
+#window {
+    transition: background-color 2s;
+}
+
+/* Stage 3 - Interactive Palestinian embroidery */
+
+#embroidery {
+    display: none;
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    width: 240px;
+    max-width: 60%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 2;
+    transition: top 1.5s, left 1.5s, width 1.5s;
+}
+
+#tatreez {
+    display: block;
+    width: 100%;
+    background-color: #f2e9d9;
+    border: 6px solid #d4c1a5;
+    box-shadow: 0 5px 15px #302b2520;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+#stitch-progress {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #79563c;
+}
+
+/* Move the message above the embroidery */
+
+#room.stitching #message {
+    top: 2%;
+    left: 25%;
+    width: 50%;
+}
+
+#room.stitching #stage-title {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+#room.stitching #stage-description {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* Completed embroidery becomes a wall decoration */
+
+#embroidery.complete {
+    top: 8%;
+    left: 21%;
+    width: 90px;
+}
+
+#embroidery.complete #stitch-progress {
+    display: none;
+}
+
+#embroidery.complete #tatreez {
+    cursor: default;
+}
+
+/* Mobile embroidery layout */
+
+@media screen and (max-width: 600px) {
+
+    #embroidery {
+        width: 180px;
+        top: 38%;
+    }
+
+    #room.stitching #message {
+        left: 23%;
+        width: 54%;
+    }
+
+    #room.stitching #stage-title {
+        font-size: 18px;
+    }
+
+    #room.stitching #stage-description {
+        font-size: 11px;
+    }
+
+    #embroidery.complete {
+        width: 65px;
+    }
+}
+
+/* Stage 4 - Language and memory */
+
+#voices {
+    display: none;
+    position: absolute;
+    top: 37%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    max-width: 60%;
+    text-align: center;
+    z-index: 3;
+}
+
+#room.listening #message {
+    top: 3%;
+}
+
+#room.listening #stage-title {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+#room.listening #stage-description {
+    font-size: 13px;
+}
+
+/* Sound waves */
+
+#sound-rings {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sound-ring {
+    position: absolute;
+    border: 1px solid #b59a78;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ring-one {
+    width: 80px;
+    height: 80px;
+}
+
+.ring-two {
+    width: 105px;
+    height: 105px;
+}
+
+.ring-three {
+    width: 130px;
+    height: 130px;
+}
+
+/* Audio button */
+
+#listen-button {
+    position: relative;
+    z-index: 2;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background-color: #79563c;
+    color: #f2e9d9;
+    font-size: 23px;
+    cursor: pointer;
+    transition: background-color 0.5s;
+}
+
+#listen-button:hover {
+    background-color: #8c293d;
+}
+
+/* Animate sound waves while audio plays */
+
+#voices.playing .sound-ring {
+    animation: soundWave 2s infinite;
+}
+
+#voices.playing .ring-two {
+    animation-delay: 0.3s;
+}
+
+#voices.playing .ring-three {
+    animation-delay: 0.6s;
+}
+
+@keyframes soundWave {
+
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* Arabic expressions */
+
+#arabic-word {
+    font-size: 30px;
+    color: #8c293d;
+    margin: 8px 0;
+}
+
+#translation {
+    font-size: 14px;
+    color: #79563c;
+    margin: 5px 0;
+}
+
+#audio-status {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #79563c;
+}
+
+#continue-silent {
+    background: transparent;
+    color: #79563c;
+    border: 1px solid #79563c;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+/* Mobile layout */
+
+@media screen and (max-width: 600px) {
+
+    #voices {
+        top: 40%;
+    }
+
+    #room.listening #stage-title {
+        font-size: 18px;
+    }
+
+    #room.listening #stage-description {
+        font-size: 11px;
+    }
+
+    #arabic-word {
+        font-size: 24px;
+    }
+}
+
+
+/* STAGE 5 - CULTURAL OBJECTS */
+
+#room.collecting #message {
+    top: 3%;
+}
+
+#room.collecting #stage-title {
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+#room.collecting #stage-description {
+    font-size: 14px;
+}
+
+#cultural-objects {
+    display: none;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    justify-content: center;
+    gap: 30px;
+    z-index: 3;
+}
+
+/* General object styling */
+
+.memory-object {
+    position: relative;
+    width: 110px;
+    height: 150px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 1s, transform 1s;
+    touch-action: none;
+    user-select: none;
+}
+
+.memory-object:hover {
+    opacity: 0.8;
+}
+
+.memory-object.collected {
+    opacity: 1;
+    transform: scale(1.08);
+    cursor: default;
+}
+
+.object-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #79563c;
+}
+
+/* Olive branch */
+
+.branch {
+    position: absolute;
+    width: 4px;
+    height: 100px;
+    background-color: #53613d;
+    top: 10px;
+    left: 50%;
+    transform: rotate(20deg);
+}
+
+.leaf {
+    position: absolute;
+    width: 32px;
+    height: 13px;
+    background-color: #657b48;
+    border-radius: 100% 0 100% 0;
+    opacity: 0;
+    transition: opacity 0.6s;
+}
+
+.leaf-one {
+    top: 15px;
+    left: 60%;
+    transform: rotate(-30deg);
+}
+
+.leaf-two {
+    top: 30px;
+    left: 32%;
+    transform: rotate(45deg);
+}
+
+.leaf-three {
+    top: 43px;
+    left: 53%;
+    transform: rotate(-30deg);
+}
+
+.leaf-four {
+    top: 57px;
+    left: 23%;
+    transform: rotate(45deg);
+}
+
+.leaf-five {
+    top: 70px;
+    left: 43%;
+    transform: rotate(-30deg);
+}
+
+.leaf-six {
+    top: 84px;
+    left: 15%;
+    transform: rotate(45deg);
+}
+
+/* Coffee cup */
+
+.coffee-cup {
+    position: absolute;
+    top: 55px;
+    left: 20%;
+    width: 60%;
+    height: 45px;
+    background-color: #f2e9d9;
+    border: 3px solid #79563c;
+    border-top: 8px solid #79563c;
+    border-radius: 0 0 25px 25px;
+    z-index: 2;
+}
+
+.cup-handle {
+    position: absolute;
+    top: 62px;
+    right: 7%;
+    width: 24px;
+    height: 25px;
+    border: 4px solid #79563c;
+    border-radius: 50%;
+}
+
+.saucer {
+    position: absolute;
+    top: 96px;
+    left: 10%;
+    width: 80%;
+    height: 12px;
+    background-color: #b59a78;
+    border-radius: 50%;
+}
+
+.steam {
+    position: absolute;
+    top: 17px;
+    width: 7px;
+    height: 30px;
+    border-left: 2px solid #a79275;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.steam-one {
+    left: 35%;
+}
+
+.steam-two {
+    left: 50%;
+}
+
+.steam-three {
+    left: 65%;
+}
+
+#coffee-object.collected .steam {
+    animation: risingSteam 2s infinite;
+}
+
+#coffee-object.collected .steam-two {
+    animation-delay: 0.4s;
+}
+
+#coffee-object.collected .steam-three {
+    animation-delay: 0.8s;
+}
+
+@keyframes risingSteam {
+
+    0% {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-15px);
+        opacity: 0;
+    }
+}
+
+/* Family photograph */
+
+.photo-frame {
+    position: absolute;
+    top: 15px;
+    left: 5%;
+    width: 90%;
+    height: 100px;
+    background-color: #f2e9d9;
+    border: 6px solid #79563c;
+    padding: 5px;
+    box-shadow: 0 4px 10px #302b2520;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) blur(3px);
+    opacity: 0.4;
+    transition: filter 2s, opacity 2s;
+}
+
+#photo-object.collected img {
+    filter: grayscale(0%) blur(0);
+    opacity: 1;
+}
+
+/* Collection progress */
+
+#collection-progress {
+    display: none;
+    position: absolute;
+    bottom: 12%;
+    width: 100%;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #79563c;
+}
+
+/* Mobile layout */
+
+@media screen and (max-width: 600px) {
+
+    #cultural-objects {
+        width: 85%;
+        gap: 10px;
+        top: 40%;
+    }
+
+    .memory-object {
+        width: 90px;
+    }
+
+    .object-label {
+        font-size: 11px;
+    }
+
+    #room.collecting #stage-title {
+        font-size: 20px;
+    }
+
+    #room.collecting #stage-description {
+        font-size: 11px;
+    }
+
+    #embroidery.complete {
+        width: 55px;
+        left: 15%;
+    }
+}
+
+
+/* STAGE 6 - THE HOUSE I CARRY */
+
+#room {
+    transition: background-color 3s,
+                border-color 3s,
+                box-shadow 3s;
+}
+
+/* Final interaction */
+
+#final-interaction {
+    display: none;
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    text-align: center;
+    z-index: 5;
+}
+
+#release-button {
+    background-color: #79563c;
+    color: #f2e9d9;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    transition: background-color 0.5s;
+}
+
+#release-button:hover {
+    background-color: #8c293d;
+}
+
+/* Release progress bar */
+
+#release-track {
+    width: 100%;
+    height: 4px;
+    background-color: #d4c1a5;
+    margin-top: 12px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#release-progress {
+    width: 0%;
+    height: 100%;
+    background-color: #8c293d;
+    transition: width 0.1s;
+}
+
+/* Make the physical house disappear */
+
+#room.released {
+    background-color: #f2e9d9;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+#room.released #walls {
+    opacity: 0;
+}
+
+/* Floating cultural objects */
+
+#room.released .memory-object {
+    animation: floatMemory 4s ease-in-out infinite;
+}
+
+#room.released #coffee-object {
+    animation-delay: 0.8s;
+}
+
+#room.released #photo-object {
+    animation-delay: 1.6s;
+}
+
+#room.released #embroidery {
+    animation: floatMemory 5s ease-in-out infinite;
+}
+
+#room.released #key {
+    animation: floatKey 4s ease-in-out infinite;
+}
+
+@keyframes floatMemory {
+
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+@keyframes floatKey {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(-5deg);
+    }
+}
+
+/* Final message */
+
+#room.released #stage-title {
+    color: #8c293d;
+}
+
+#room.released #stage-description {
+    line-height: 1.6;
+}
+
+/* Restart button */
+
+#restart-button {
+    display: none;
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: 1px solid #79563c;
+    padding: 10px 20px;
+    color: #79563c;
+    font-family: Georgia, serif;
+    border-radius: 25px;
+    cursor: pointer;
+    z-index: 5;
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* FINAL VISUAL DESIGN IMPROVEMENTS */
+
+/* Traditional stone walls */
+
+.back-wall {
+    background-image:
+        linear-gradient(#d8d3cabb, #d8d3cabb),
+        url("images/stone-wall.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+/* Warm stone walls after unlocking the door */
+
+#room.warm .back-wall {
+    background-image:
+        linear-gradient(#e9d9bf66, #e9d9bf66),
+        url("images/stone-wall.png");
+}
+
+/* Wooden door texture */
+
+#door {
+    background-image: url("images/wood.png");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 4px 5px 10px #302b2530;
+}
+
+.door-panel {
+    border: 3px solid #79563c;
+    box-shadow: inset 0 0 10px #302b2540;
+}
+
+.door-handle {
+    background-color: #c5a059;
+    box-shadow: 1px 2px 4px #302b2550;
+}
+
+/* Reveal Palestine through the window */
+
+#room.warm #window {
+    background-image:
+        url("images/palestine-landscape.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+/* Window depth */
+
+#window {
+    box-shadow: inset 0 0 12px #302b2540,
+                0 4px 8px #302b2520;
+}
+
+/* Warm sunlight entering the room */
+
+#room.warm .back-wall::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    background: radial-gradient(
+        ellipse at 85% 25%,
+        #fff0b466,
+        transparent 65%
+    );
+
+    pointer-events: none;
+}
+
+/* Floor texture */
+
+.floor {
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 85px,
+        #79563c22 85px,
+        #79563c22 87px
+    );
+}
+
+/* Refined typography */
+
+h1 {
+    letter-spacing: 3px;
+}
+
+#stage-title {
+    letter-spacing: 0.5px;
+}
+
+#stage-description {
+    line-height: 1.7;
+}
+
+/* Olive branch stem fix */
+
+#olive-object .olive-stem {
+    position: absolute;
+    display: block;
+    top: 10px;
+    left: 50%;
+    width: 5px;
+    height: 100px;
+    background-color: #53613d;
+    border-radius: 5px;
+    transform: rotate(20deg);
+    opacity: 1;
+    z-index: 1;
+}
+
+#olive-object .leaf {
+    z-index: 2;
+}
+
+#olive-object {
+    opacity: 0.8;
+}
+
+#olive-object.collected {
+    opacity: 1;
+}
